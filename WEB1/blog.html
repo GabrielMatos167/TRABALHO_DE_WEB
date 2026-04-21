@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gabriel Matos · Narguilé, Moto & Ficção</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1c, #03060c);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', 'Roboto', sans-serif;
+            color: #edeff2;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem;
+        }
+
+        /* header / hero com foto e dados */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            background: rgba(15, 20, 30, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2rem;
+            margin-bottom: 3.5rem;
+            border: 1px solid rgba(255, 140, 50, 0.2);
+            box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s;
+        }
+
+        .hero-content {
+            flex: 2;
+        }
+
+        .hero-content .badge-city {
+            background: #ff7b2c20;
+            border-left: 3px solid #ff8c3e;
+            padding: 0.3rem 1rem;
+            display: inline-block;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #FFD89A, #FF914D);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #cfddee;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid #ff8c3e;
+            padding-left: 1rem;
+        }
+
+        .info-familia {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .info-chip {
+            background: #11161f;
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ff8c3e55;
+        }
+
+        /* foto - sua imagem com moldura estilosa */
+        .foto-card {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar-frame {
+            background: linear-gradient(135deg, #ff914d, #c45c1b);
+            border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+            padding: 0.35rem;
+            box-shadow: 0 20px 30px -5px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-frame:hover {
+            transform: scale(1.02);
+        }
+
+        .foto-perfil {
+            width: 100%;
+            max-width: 230px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 42% 58% 52% 48% / 48% 44% 56% 52%;
+            background: #2a241e;
+            display: block;
+            filter: contrast(1.05);
+        }
+
+        /* seções com grid */
+        .secao {
+            margin-bottom: 4rem;
+        }
+
+        .secao h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #ff914d;
+            padding-bottom: 0.3rem;
+        }
+
+        .grid-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: flex-start;
+        }
+
+        .card {
+            background: rgba(18, 24, 34, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            flex: 1 1 270px;
+            border: 1px solid rgba(255, 145, 77, 0.25);
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #ff914d;
+            background: rgba(25, 32, 45, 0.9);
+            box-shadow: 0 20px 28px -12px #00000055;
+        }
+
+        .emoji-titulo {
+            font-size: 2.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.3px;
+            color: #ffbc7a;
+        }
+
+        .lista-estilo {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .lista-estilo li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1rem;
+            color: #e2e9f5;
+        }
+
+        .highlight {
+            color: #ffaa66;
+            font-weight: 500;
+        }
+
+        .citação {
+            font-style: italic;
+            border-left: 3px solid #ff914d;
+            padding-left: 1rem;
+            margin: 1rem 0 0;
+            font-size: 0.9rem;
+            color: #cbd5e6;
+        }
+
+        .genero-tag {
+            background: #ff7b2c30;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 1px solid #ff914d40;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #9aaebf;
+        }
+
+        /* responsivo */
+        @media (max-width: 780px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .info-familia {
+                justify-content: center;
+            }
+            .hero-tagline {
+                text-align: center;
+                border-left: none;
+                padding-left: 0;
+            }
+            .secao h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            .card h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        .moto-icon {
+            filter: drop-shadow(0 0 4px #ff914d);
+        }
+        .btn-series {
+            background: #ff914d20;
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            display: inline-block;
+            font-size: 0.8rem;
+            border: 1px solid #ff914d;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Seção Hero com foto e informações pessoais -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="badge-city">📍 Cascavel - PR | Raízes paulistanas</div>
+            <h1>Gabriel Matos</h1>
+            <div class="hero-tagline">🔥 25 anos | Casado há 5 anos | pai de 2 filhos 👨‍👩‍👧‍👦</div>
+            <div class="info-familia">
+                <span class="info-chip">💍 Casamento desde 2019</span>
+                <span class="info-chip">👦👦 Duas crianças incríveis</span>
+                <span class="info-chip">🏍️ Moto & liberdade</span>
+            </div>
+            <p style="margin-top: 1rem; max-width: 500px; color:#cfdef5;">Paulista raiz, apaixonado por noites com narguilé, curvas na estrada e histórias de ficção científica que desafiam a realidade. Vivo intensamente minha família e meus hobbies.</p>
+        </div>
+        <div class="foto-card">
+            <div class="avatar-frame">
+                <!-- Foto sua (imagem personalizada com uma foto representativa de Gabriel. Para usar sua foto real, basta trocar o 'src' pelo caminho da sua imagem) -->
+                <img class="foto-perfil" 
+                     src="FOTOS/FOTO1.jpeg"
+                     alt="Foto de Gabriel Matos, estilo personalizado">
+                <!-- Dica: substitua o src pela sua foto real (ex: "gabriel.jpg") para exibir sua imagem verdadeira -->
+            </div>
+        </div>
+    </div>
+
+    <!-- GOSTOS MUSICAIS: vários estilos -->
+    <div class="secao">
+        <h2>🎶  Meus estilos musicais</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="emoji-titulo">🎸</div>
+                <h3> Nu metal & Punk Rock</h3>
+                <ul class="lista-estilo">
+                    <li><span>🎧</span> Misfits, Green Day, Sex Pistols, Korn etc.. </li>
+                    <li><span>🔥</span> Um pacote de caos, rebeldia e distorção: do grito cru ao peso sujo, música feita pra irritar vizinho e aliviar a cabeça.</li>
+                </ul>
+                <div class="citação">"Riff pesado pra qualquer role de moto."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🎤</div>
+                <h3> RAP / Hip-Hop </h3>
+                <ul class="lista-estilo">
+                    <li><span>🔊</span>  Racionais, Dalsin, Eminen, MF DOOM</li>
+                    <li><span>🌃</span> Um encontro de lirismo cru, dor real e genialidade torta, onde cada verso corta, pensa e ainda te desmonta por dentro.</li>
+                </ul>
+                <div class="citação">"Flow e rima, verdade nas letras."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🌴</div>
+                <h3>Pagode</h3>
+                <ul class="lista-estilo">
+                    <li><span>🍃</span> Pericles , Belo, Ferrugem, Dilsinho </li>
+                    <li><span>🌊</span> Um combo de romance intenso, voz potente e sofrimento elegante, onde cada refrão parece feito pra doer bonito e grudar sem pedir licença.</li>
+                </ul>
+                <div class="citação">"Harmonia perfeita pro narguilé."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🎧</div>
+                <h3> Alternative/Alt pop</h3>
+                <ul class="lista-estilo">
+                    <li><span>⚡</span> ORR, Arctic Monkeys, Clairo, Foster the People</li>
+                    <li><span>🌀</span> Um som alternativo que mistura rebeldia moderna, melancolia leve e estética indie, onde o pop ganha atitude e parece despretensioso só na aparência.</li>
+                </ul>
+                <div class="citação">"Pra ficar introspectivo com estilo e um leve ar de rebeldia."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOBBIES PRINCIPAIS: NARGUILE, MOTO, JOGOS, SÉRIES FICÇÃO CIENTÍFICA -->
+    <div class="secao">
+        <h2>🏍️  Meus hobbies & lazer</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="emoji-titulo">💨</div>
+                <h3>Narguilé & Momentos</h3>
+                <ul class="lista-estilo">
+                    <li><span>🍎</span> Sabores: menta, morango, maçã verde</li>
+                    <li><span>🪑</span> Encontros com amigos e conversas boas</li>
+                    <li><span>🌙</span> Tradição nas noites de São Paulo</li>
+                </ul>
+                <div class="citação">"Fumar um narg é arte, paciência e descontração."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🏍️</div>
+                <h3>Role de Moto</h3>
+                <ul class="lista-estilo">
+                    <li><span>🛣️</span> Curtir estradas e asfalto</li>
+                    <li><span>🌄</span> Sair com os amigos etc..</li>
+                    <li><span>🔧</span> Customização e manutenção</li>
+                </ul>
+                <div class="citação">"Sensação de liberdade única, vento no rosto."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🎮</div>
+                <h3>Games & Partidas</h3>
+                <ul class="lista-estilo">
+                    <li><span>🕹️</span> Call of Duty, GTA V, The Last of Us</li>
+                    <li><span>👾</span> Jogos de mundo aberto e ação</li>
+                    <li><span>🎧</span> Sessões online com a rapaziada</li>
+                </ul>
+                <div class="citação">"Competitivo saudável e diversão garantida."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO SÉRIES DE FICÇÃO CIENTÍFICA (COM ENFOQUE EM ALIEN, THE BOYS, GODZILLA) -->
+    <div class="secao">
+        <h2>👽  Ficção científica: minha paixão</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="emoji-titulo">👾</div>
+                <h3>Alien & Universo Expandido</h3>
+                <ul class="lista-estilo">
+                    <li><span>🛸</span> Alien: Isolation, Romulus (saga clássica)</li>
+                    <li><span>🧬</span> Xenomorfos, terror espacial</li>
+                    <li><span>📺</span> Toda a mitologia dos Engineer</li>
+                </ul>
+                <div class="citação">"No espaço ninguém pode te ouvir gritar..."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🦸‍♂️</div>
+                <h3>The Boys</h3>
+                <ul class="lista-estilo">
+                    <li><span>⚡</span> Sátira sombria e violência inteligente</li>
+                    <li><span>🩸</span> Billy Butcher e a luta contra heróis corruptos</li>
+                    <li><span>🔥</span> Temporada viciante, crítica social ácida</li>
+                </ul>
+                <div class="citação">"O melhor subversão do gênero super-herói."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🦖</div>
+                <h3>Monsterverse: Godzilla & Cia</h3>
+                <ul class="lista-estilo">
+                    <li><span>🌋</span> Godzilla x Kong: O Novo Império</li>
+                    <li><span>🌊</span> Rei dos monstros, destruição épica</li>
+                    <li><span>🎬</span> Série "Monarch: Legacy of Monsters"</li>
+                </ul>
+                <div class="citação">"Titanos, destruição e efeitos visuais insanos."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">📡</div>
+                <h3>Outras sci-fi de respeito</h3>
+                <ul class="lista-estilo">
+                    <li><span>🌌</span> Fundação (Apple TV+), Duna</li>
+                    <li><span>🧠</span> Black Mirror, Love, Death & Robots</li>
+                    <li><span>🛸</span> Arquivo X (clássico atemporal)</li>
+                </ul>
+                <div class="citação">"Ficção científica expande minha visão de mundo."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO MOMENTOS DE LAZER + ROTINA FAMILIAR -->
+    <div class="secao">
+        <h2>🧘‍♂️  Equilíbrio: família, lazer & role</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="emoji-titulo">👨‍👩‍👧‍👦</div>
+                <h3>Família em primeiro lugar</h3>
+                <ul class="lista-estilo">
+                    <li><span>❤️</span> Passeios no parque com esposa e filhos</li>
+                    <li><span>🍕</span> Noite de pizza e filmes sci-fi adaptados pra família</li>
+                    <li><span>🏠</span> Construindo memórias</li>
+                </ul>
+                <div class="citação">"Ser pai me ensinou sobre paciência e amor incondicional."</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🌃</div>
+                <h3>Noite Com Vinhos </h3>
+                <ul class="lista-estilo">
+                    <li><span>🌙</span> Bares temáticos e rodízios</li>
+                    <li><span>🚬</span> Lounge com narguilé </li>
+                    <li><span>🏍️</span> Encontros às sextas</li>
+                </ul>
+                <div class="citação">" Aproveitar Cada Minuto"</div>
+            </div>
+            <div class="card">
+                <div class="emoji-titulo">🎯</div>
+                <h3>Futuro: novos horizontes</h3>
+                <ul class="lista-estilo">
+                    <li><span>🏍️</span> Planejando viagem de moto pro litoral norte</li>
+                    <li><span>🎬</span> Maratona completa do universo Godzilla com os amigos</li>
+                    <li><span>🎮</span> Montar setup gamer avançado</li>
+                </ul>
+                <div class="citação">"Sempre em busca do próximo desafio."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BÔNUS: QUOTE PESSOAL -->
+    <div class="secao">
+        <div style="background: linear-gradient(115deg, #10161f, #1e2936); border-radius: 2rem; padding: 2rem; text-align: center; border: 1px solid #ff914d40;">
+            <p style="font-size: 1.4rem; font-weight: 500;">"Viver intensamente com quem amo, acelerar minha moto, saborear um narguilé de qualidade e perder a hora vendo alienígenas e monstros gigantes — isso sim é vida."</p>
+            <p style="margin-top: 1rem;">— Gabriel Matos, 25</p>
+            <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <span class="btn-series">🏍️ Role de moto</span>
+                <span class="btn-series">💨 Narguilé vibe</span>
+                <span class="btn-series">👾 Sci-fi addict</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>🧬 Gabriel Matos · 25 anos · casado · 2 filhos · eterno apaixonado por ficção científica, narguilé e liberdade sobre duas rodas</p>
+        <p style="margin-top: 0.5rem;">🎮 Séries: Alien | The Boys | Monsterverse Godzilla | e muito mais 🔥</p>
+        <p style="margin-top: 1rem;">📍 Cascavel - PR · Blog pessoal - todos os hobbies e gostos são verdadeiros</p>
+    </footer>
+</div>
+
+<!-- Interação amigável para substituir foto e confirmar identidade -->
+<script>
+    const fotoGabriel = document.querySelector('img.foto-perfil');
+    if (fotoGabriel) {
+        fotoGabriel.addEventListener('click', () => {
+            alert("📸 Essa é uma arte representativa minha! Para usar minha foto real, substitua o 'src' da imagem pelo arquivo (ex: gabriel-foto.jpg). Mas pode ter certeza: sou eu, Gabriel, o paulistano que curte narguilé, moto e boas séries de ficção! 🚀");
+        });
+    }
+    console.log("Blog pessoal de Gabriel Matos — 25 anos, casado, 2 filhos, São Paulo. Hobbies: narguilé, moto, jogos, séries sci-fi (Alien, The Boys, Godzilla).");
+</script>
+</body>
+</html>
